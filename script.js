@@ -29,19 +29,6 @@ create html element and write the data
 */
 const libraryDisplay = document.querySelector('#library-display');
 
-
-function updateBookDisplay() {
-    for (book in myLibrary) {
-
-        const bookTt = myLibrary[book].title;
-        const bookAth = myLibrary[book].author;
-        const bookPgs = myLibrary[book].pages;
-
-        createBookDisplay(bookTt, bookAth, bookPgs);
-        
-    }
-}
-
 function createBookDisplay(title, author, pages) {
     // Book display cover
     const parentDiv = document.createElement('div');
@@ -66,6 +53,17 @@ function createBookDisplay(title, author, pages) {
     parentDiv.appendChild(bookPages);
 }
 
+function updateBookDisplay() {
+    for (book in myLibrary) {
+        const bookTt = myLibrary[book].title;
+        const bookAth = myLibrary[book].author;
+        const bookPgs = myLibrary[book].pages;
+
+        createBookDisplay(bookTt, bookAth, bookPgs);
+    }
+}
+
+
 /*
 pseudocode time!
 - press a button
@@ -78,7 +76,6 @@ function addBook() {
 
     const bookForm = document.querySelector('#book-form');
     const dialog = document.querySelector('dialog');
-    const addDialog = document.querySelector('#add-dialog');
     const cancelDialog = document.querySelector('#cancel-dialog');
 
     addBookBtn.addEventListener('click', () => {
@@ -97,6 +94,7 @@ function addBook() {
         const bookTitleInput = document.querySelector('#title-input').value;
         const bookAuthoInput = document.querySelector('#author-input').value;
         const bookPagesInput = document.querySelector('#pages-input').value;
+
         // add to library display
         createBookDisplay(bookTitleInput, bookAuthoInput, bookPagesInput);
 
