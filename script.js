@@ -33,29 +33,37 @@ const libraryDisplay = document.querySelector('#library-display');
 function updateBookDisplay() {
     for (book in myLibrary) {
 
-        // Book display cover
-        const parentDiv = document.createElement('div');
-        parentDiv.setAttribute('class', 'book-display')
-        libraryDisplay.appendChild(parentDiv);
+        const bookTt = myLibrary[book].title;
+        const bookAth = myLibrary[book].author;
+        const bookPgs = myLibrary[book].pages;
 
-        // Add book details
-        const bookTitle = document.createElement('h1');
-        bookTitle.setAttribute('class', 'title');
-        bookTitle.textContent = myLibrary[book].title;
-
-        const bookAutho =  document.createElement('h2');
-        bookAutho.setAttribute('class', 'author');
-        bookAutho.textContent = myLibrary[book].author;
-
-        const bookPages = document.createElement('p');
-        bookPages.setAttribute('class', 'pages');
-        bookPages.textContent = myLibrary[book].pages;
-
-        parentDiv.appendChild(bookTitle);
-        parentDiv.appendChild(bookAutho);
-        parentDiv.appendChild(bookPages);
+        createBookDisplay(bookTt, bookAth, bookPgs);
         
     }
+}
+
+function createBookDisplay(title, author, pages) {
+    // Book display cover
+    const parentDiv = document.createElement('div');
+    parentDiv.setAttribute('class', 'book-display')
+    libraryDisplay.appendChild(parentDiv);
+
+    // Add book details
+    const bookTitle = document.createElement('h1');
+    bookTitle.setAttribute('class', 'title');
+    bookTitle.textContent = title;
+
+    const bookAutho =  document.createElement('h2');
+    bookAutho.setAttribute('class', 'author');
+    bookAutho.textContent = author;
+
+    const bookPages = document.createElement('p');
+    bookPages.setAttribute('class', 'pages');
+    bookPages.textContent = pages;
+
+    parentDiv.appendChild(bookTitle);
+    parentDiv.appendChild(bookAutho);
+    parentDiv.appendChild(bookPages);
 }
 
 /*
@@ -84,6 +92,13 @@ function addBook() {
             bookForm.reportValidity();
             return;
         }
+        
+        // receive input data
+        const bookTitleInput = document.querySelector('#title-input').value;
+        const bookAuthoInput = document.querySelector('#author-input').value;
+        const bookPagesInput = document.querySelector('#pages-input').value;
+        // add to library display
+        createBookDisplay(bookTitleInput, bookAuthoInput, bookPagesInput);
 
         // reset form each time the button is being clicked
         bookForm.reset();
