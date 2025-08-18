@@ -67,6 +67,8 @@ pseudocode time!
 */
 function addBook() {
     const addBookBtn = document.querySelector('#add-book');
+
+    const bookForm = document.querySelector('#book-form');
     const dialog = document.querySelector('dialog');
     const addDialog = document.querySelector('#add-dialog');
     const cancelDialog = document.querySelector('#cancel-dialog');
@@ -75,11 +77,21 @@ function addBook() {
         dialog.showModal();
     });
 
-    addDialog.addEventListener('click', () => {
+    // validate form on add button
+    bookForm.addEventListener('submit', (e) => {
+        if (!bookForm.checkValidity()) {
+            e.preventDefault();
+            bookForm.reportValidity();
+            return;
+        }
 
+        // reset form each time the button is being clicked
+        bookForm.reset();
+        dialog.close();
     });
 
     cancelDialog.addEventListener('click', () => {
+        bookForm.reset();
         dialog.close();
     });
 }

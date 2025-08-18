@@ -13,15 +13,22 @@
     <button id="add-book" type="button">add book</button>
     
     <dialog>
-        <h1>Book Title</h1>
-        <input type="text">
-        <h1>Author</h1>
-        <input type="text">
-        <h1>Pages</h1>
-        <input type="number">
+        <form  method="dialog" id="book-form">
+            <label for="title-input">Book Title</label>
+            <input type="text" id="title-input" required>
+    
+            <label for="author-input">Author</label>
+            <input type="text" id="author-input" required>
+    
+            <label for="page-input">Number of pages</label>
+            <input type="number" id="page-input" required>
+            
+            <menu>
+                <button id="add-dialog" type="submit">ADD</button>
+                <button id="cancel-dialog" type="button">CANCEL</button>
+            </menu>
+        </form>
 
-        <button id="add-dialog">ADD</button>
-        <button id="cancel-dialog">CANCEL</button>
     </dialog>
 
     <div id="library-display"></div>
