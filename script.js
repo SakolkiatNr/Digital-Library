@@ -15,8 +15,9 @@ function addBookToLibrary(title, author, pages, status) {
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
-addBookToLibrary('LOTR', 'Tolkien', 999, true);
-addBookToLibrary('DUNE', 'Frank', 888, true);
+addBookToLibrary('DUNE', 'Frank Herbert', 658, true);
+addBookToLibrary('DUNE Messiah', 'Frank', 336, true);
+addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky', 671, true);
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
@@ -26,23 +27,39 @@ iterate through array
 read info from each object
 create html element and write the data
 */
+const libraryDisplay = document.querySelector('#library-display');
+
 
 function updateBookDisplay() {
     for (book in myLibrary) {
-        const bookTitle = myLibrary[book].title;
-        console.log(bookTitle);
+
+        // Book display cover
+        const parentDiv = document.createElement('div');
+        parentDiv.setAttribute('class', 'book-display')
+        libraryDisplay.appendChild(parentDiv);
+
+        // Add book details
+        const bookTitle = document.createElement('h1');
+        bookTitle.setAttribute('class', 'title');
+        bookTitle.textContent = myLibrary[book].title;
+
+        const bookAutho =  document.createElement('h2');
+        bookAutho.setAttribute('class', 'author');
+        bookAutho.textContent = myLibrary[book].author;
+
+        const bookPages = document.createElement('p');
+        bookPages.setAttribute('class', 'pages');
+        bookPages.textContent = myLibrary[book].pages;
+
+        parentDiv.appendChild(bookTitle);
+        parentDiv.appendChild(bookAutho);
+        parentDiv.appendChild(bookPages);
+        
     }
 }
 
 updateBookDisplay();
 
-const libraryDisplay = document.querySelector('#library-display');
 
-function createBookDisplay() {
-    const parentDiv = document.createElement('div');
-    parentDiv.setAttribute('class', 'book-display')
-    libraryDisplay.appendChild(parentDiv);
-}
 
-createBookDisplay();
 
