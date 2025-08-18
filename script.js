@@ -22,7 +22,7 @@ addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky', 671, true);
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 /* 
-pseudocode:
+pseudocode
 iterate through array
 read info from each object
 create html element and write the data
@@ -58,8 +58,37 @@ function updateBookDisplay() {
     }
 }
 
-updateBookDisplay();
+/*
+pseudocode time!
+- press a button
+- pop up window for user input
+- user input -> addBookToLibrary function
+- Update Library display
+*/
+function addBook() {
+    const addBookBtn = document.querySelector('#add-book');
+    const dialog = document.querySelector('dialog');
+    const addDialog = document.querySelector('#add-dialog');
+    const cancelDialog = document.querySelector('#cancel-dialog');
 
+    addBookBtn.addEventListener('click', () => {
+        dialog.showModal();
+    });
+
+    addDialog.addEventListener('click', () => {
+
+    });
+
+    cancelDialog.addEventListener('click', () => {
+        dialog.close();
+    });
+}
+
+
+
+
+updateBookDisplay();
+addBook();
 
 
 

@@ -6,6 +6,19 @@
     font-family: sans-serif, helvetica, monospace, system-ui;
 }
 
+#add-book {
+    margin: 0px 12px;
+    padding: 6px 12px;
+    border-radius: 15px;
+    border: none;
+    background-color: black;
+    color: red;
+}
+
+#add-book:hover {
+    background-color: grey;
+}
+
 .book-display {
     margin: 12px;
     background-color: red;
