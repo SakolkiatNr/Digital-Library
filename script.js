@@ -48,7 +48,7 @@ function createBookDisplay(book) {
 
     const bookStatus = document.createElement('button');
     bookStatus.className = 'read-status';
-    bookStatus.textContent = book.status;
+    bookStatus.textContent = readingStatus(book.status);
     
     // remove button
     const removeBtn = document.createElement('button');
@@ -84,6 +84,11 @@ libraryDisplay.addEventListener('click', (e) => {
     card.remove();
 
 })
+
+function readingStatus(input) {
+    if (input) return 'Read';
+    else return 'Not read';
+}
 
 /*
 pseudocode time!
