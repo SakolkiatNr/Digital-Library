@@ -77,7 +77,6 @@ function toggleReadingStatus(id) {
     const bookIndex = myLibrary.findIndex(obj => obj.id === id);
     if (bookIndex > -1) {
         myLibrary[bookIndex].status = !myLibrary[bookIndex].status;
-        console.log(myLibrary[bookIndex].status);
         return myLibrary[bookIndex];
     }
 }
@@ -99,9 +98,13 @@ libraryDisplay.addEventListener('click', (e) => {
     else if (readStaBtn) {
         const card = readStaBtn.closest('.book-display');
         const id = card.dataset.id
-        toggleReadingStatus(id);
-    }
 
+        toggleReadingStatus(id);
+        
+        // find matching book id
+        const book = myLibrary.find(book => book.id === id);
+        readStaBtn.textContent = readingStatus(book.status);
+    }
 
 });
 
