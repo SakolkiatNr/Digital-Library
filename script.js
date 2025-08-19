@@ -51,6 +51,19 @@ function createBookDisplay(title, author, pages) {
     parentDiv.appendChild(bookTitle);
     parentDiv.appendChild(bookAutho);
     parentDiv.appendChild(bookPages);
+
+
+    // remove button
+    const removeBtn = document.createElement('button');
+    removeBtn.setAttribute('class', 'remove-btn');
+    removeBtn.textContent = 'remove';
+    parentDiv.appendChild(removeBtn);
+
+    // toggle reading status
+    const readStatus = document.createElement('button');
+    readStatus.setAttribute('class', 'status');
+    readStatus.textContent = 'read';
+    parentDiv.appendChild(readStatus);
 }
 
 function updateBookDisplay() {
