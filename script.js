@@ -1,13 +1,13 @@
 const myLibrary = [];
 
 // book prototype
-function Book(title = 'Untitled', author='Unknown', year='Unknown', pages='Unknown',status) {
+function Book(title = 'Untitled', author='Unknown', year='Unknown', pages='Unknown',status=false) {
     this.title = title;
     this.author = author;
     this.year = year
     this.pages = pages;
     this.id = crypto.randomUUID();
-    this.status = status;
+    this.status = Boolean(status);
 }
 
 function addBookToLibrary(title, author, pages, status, year) {
@@ -45,6 +45,10 @@ function createBookDisplay(book) {
     const bookPages = document.createElement('p');
     bookPages.setAttribute('class', 'pages');
     bookPages.textContent = `${book.pages}` + ` pages`;
+
+    const bookStatus = document.createElement('button');
+    bookStatus.className = 'read-status';
+    bookStatus.textContent = book.status;
     
     // remove button
     const removeBtn = document.createElement('button');
@@ -52,8 +56,7 @@ function createBookDisplay(book) {
     removeBtn.textContent = 'remove';
 
     // reading status button
-    
-    card.append(bookTitle, bookAutho, bookYear, bookPages, removeBtn)
+    card.append(bookTitle, bookAutho, bookYear, bookPages, bookStatus,removeBtn)
 
 }
 
@@ -113,8 +116,19 @@ function addBook() {
         const bookAuthoInput = document.querySelector('#author-input').value;
         const bookPagesInput = document.querySelector('#pages-input').value;
         const bookYearInput = document.querySelector('#year-input').value;
+        const bookStatusInput = document.querySelector('#status-input').value === 'true';
+        
+        console.log(bookStatusInput);
+
         // add new book to library array
-        const newBook = new Book(title=bookTitleInput, author=bookAuthoInput, year=bookYearInput,pages=bookPagesInput, true);
+        const newBook = new Book(
+            bookTitleInput, 
+            bookAuthoInput, 
+            bookYearInput,
+            bookPagesInput,
+            bookStatusInput
+        );
+
         myLibrary.push(newBook);
 
         // add to display
