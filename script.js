@@ -14,12 +14,6 @@ function addBookToLibrary(title, author, pages, status, year) {
     myLibrary.push(new Book(title, author, pages, status, year));
 }
 
-/* 
-pseudocode
-iterate through array
-read info from each object
-create html element and write the data
-*/
 const libraryDisplay = document.querySelector('#library-display');
 
 function createBookDisplay(book) {
@@ -39,7 +33,7 @@ function createBookDisplay(book) {
     bookAutho.textContent = book.author;
 
     const bookYear = document.createElement('h3');
-    bookYear.className = 'yop';
+    bookYear.setAttribute('class', 'yop');
     bookYear.textContent = book.year;
 
     const bookPages = document.createElement('p');
@@ -47,17 +41,22 @@ function createBookDisplay(book) {
     bookPages.textContent = `${book.pages}` + ` pages`;
 
     const bookStatus = document.createElement('button');
-    bookStatus.className = 'read-status-btn';
+    bookStatus.setAttribute('class', 'read-status-btn book-btn');
     bookStatus.textContent = readingStatus(book.status);
     
     // remove button
     const removeBtn = document.createElement('button');
-    removeBtn.setAttribute('class', 'remove-btn');
-    removeBtn.textContent = 'remove';
+    removeBtn.setAttribute('class', 'remove-btn book-btn');
+    removeBtn.textContent = 'Remove';
 
-    // reading status button
-    card.append(bookTitle, bookAutho, bookYear, bookPages, bookStatus,removeBtn)
+    // card details container
+    const cardDetails = document.createElement('div');
+    const cardEdit = document.createElement('div');
+    cardEdit.setAttribute('class', 'book-edit');
 
+    card.append(cardDetails, cardEdit);
+    cardDetails.append(bookTitle, bookAutho, bookYear, bookPages);
+    cardEdit.append(bookStatus,removeBtn);
 }
 
 function updateBookDisplay() {
@@ -113,16 +112,6 @@ function readingStatus(input) {
     else return 'Not read';
 }
 
-// Toggle reading status
-
-
-/*
-pseudocode time!
-- press a button
-- pop up window for user input
-- user input -> addBookToLibrary function
-- Update Library display
-*/
 function addBook() {
     const addBookBtn = document.querySelector('#add-book');
 
@@ -178,9 +167,9 @@ function addBook() {
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
-addBookToLibrary('DUNE', 'Frank Herbert', year=1975, 658, true);
-addBookToLibrary('DUNE Messiah', 'Frank', year=1980,336, true);
-addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky',year=1900,pages=300, true);
+addBookToLibrary('DUNE', 'Frank Herbert', 1975, 658, true);
+addBookToLibrary('DUNE Messiah', 'Frank', 1980,336, true);
+addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 

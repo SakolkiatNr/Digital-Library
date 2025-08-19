@@ -6,6 +6,10 @@
     font-family: sans-serif, helvetica, monospace, system-ui;
 }
 
+body {
+    margin: 12px;
+}
+
 #add-book {
     margin: 0px 12px;
     padding: 6px 12px;
@@ -27,10 +31,30 @@ dialog #book-form {
 .book-display {
     font-size: 12px;
     margin: 12px;
-    width: 150px;
-    height: 200px;
+    padding: 6px 12px;
+    width: 180px;
+    height: 230px;
     background-color: red;
 
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-edit {
+    display: flex;
+    flex-direction: column;
+}
+
+.book-btn {
+    font-weight: bold;
+
+    border-radius: 6px;
+    padding: 3px;
+    border: none;
+    margin: 3px 0px;
 }
 
 #library-display {
