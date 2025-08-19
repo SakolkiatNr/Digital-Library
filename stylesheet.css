@@ -25,6 +25,7 @@ dialog #book-form {
 }
 
 .book-display {
+    font-size: 12px;
     margin: 12px;
     width: 150px;
     height: 200px;

@@ -47,7 +47,7 @@ function createBookDisplay(book) {
     bookPages.textContent = `${book.pages}` + ` pages`;
 
     const bookStatus = document.createElement('button');
-    bookStatus.className = 'read-status';
+    bookStatus.className = 'read-status-btn';
     bookStatus.textContent = readingStatus(book.status);
     
     // remove button
@@ -74,21 +74,35 @@ function removeBookFromLibrary(id) {
 }
 
 libraryDisplay.addEventListener('click', (e) => {
+
     const btn = e.target.closest('.remove-btn');
-    if (!btn) return;
+    const readStaBtn = e.target.closest('.read-status-btn');
     
-    const card = btn.closest('.book-display');
-    const id = card.dataset.id;
+    if (btn) {
+        const card = btn.closest('.book-display');
+        const id = card.dataset.id;
 
-    removeBookFromLibrary(id);
-    card.remove();
+        removeBookFromLibrary(id);
+        card.remove();
+    }
 
-})
+    // Change reading status
+    else if (readStaBtn) {
+        const card = readStaBtn.closest('.book-display');
+        const id = card.dataset.id
+        console.log(`yo ${id}`);
+    }
+
+
+});
 
 function readingStatus(input) {
     if (input) return 'Read';
     else return 'Not read';
 }
+
+// Toggle reading status
+
 
 /*
 pseudocode time!
@@ -161,6 +175,3 @@ addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky',year=1900,pages=300
 
 updateBookDisplay();
 addBook();
-
-
-
