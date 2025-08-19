@@ -29,29 +29,29 @@ create html element and write the data
 */
 const libraryDisplay = document.querySelector('#library-display');
 
-function createBookDisplay(title, author, pages) {
+function createBookDisplay(book) {
     // Book display cover
     const parentDiv = document.createElement('div');
     parentDiv.setAttribute('class', 'book-display')
     libraryDisplay.appendChild(parentDiv);
+    parentDiv.dataset.id = book.id
 
     // Add book details
     const bookTitle = document.createElement('h1');
     bookTitle.setAttribute('class', 'title');
-    bookTitle.textContent = title;
+    bookTitle.textContent = book.title;
 
     const bookAutho =  document.createElement('h2');
     bookAutho.setAttribute('class', 'author');
-    bookAutho.textContent = author;
+    bookAutho.textContent = book.author;
 
     const bookPages = document.createElement('p');
     bookPages.setAttribute('class', 'pages');
-    bookPages.textContent = pages;
+    bookPages.textContent = book.pages;
 
     parentDiv.appendChild(bookTitle);
     parentDiv.appendChild(bookAutho);
     parentDiv.appendChild(bookPages);
-
 
     // remove button
     const removeBtn = document.createElement('button');
@@ -59,20 +59,24 @@ function createBookDisplay(title, author, pages) {
     removeBtn.textContent = 'remove';
     parentDiv.appendChild(removeBtn);
 
-    // toggle reading status
-    const readStatus = document.createElement('button');
-    readStatus.setAttribute('class', 'status');
-    readStatus.textContent = 'read';
-    parentDiv.appendChild(readStatus);
+    // remove book by id
+    removeBtn.addEventListener('click', () => {
+        const bookID = parentDiv.dataset.id;
+
+        // find matching book index
+        const bookIndex = myLibrary.findIndex(obj => obj.id === bookID)
+        if (index > -1) {
+            myLibrary.splice(bookIndex, 1);
+        }
+        // remove book display
+        parentDiv.remove();
+
+    })
 }
 
 function updateBookDisplay() {
-    for (book in myLibrary) {
-        const bookTt = myLibrary[book].title;
-        const bookAth = myLibrary[book].author;
-        const bookPgs = myLibrary[book].pages;
-
-        createBookDisplay(bookTt, bookAth, bookPgs);
+    for (const book of myLibrary) {
+        createBookDisplay(book);
     }
 }
 
@@ -97,8 +101,9 @@ function addBook() {
 
     // validate form on add button
     bookForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
         if (!bookForm.checkValidity()) {
-            e.preventDefault();
             bookForm.reportValidity();
             return;
         }
@@ -108,9 +113,14 @@ function addBook() {
         const bookAuthoInput = document.querySelector('#author-input').value;
         const bookPagesInput = document.querySelector('#pages-input').value;
 
-        // add to library display
-        createBookDisplay(bookTitleInput, bookAuthoInput, bookPagesInput);
+        // add new book to library array
+        const newBook = new Book(bookTitleInput, bookAuthoInput, bookPagesInput, true);
+        myLibrary.push(newBook);
 
+        // add to display
+        createBookDisplay(newBook);
+
+        
         // reset form each time the button is being clicked
         bookForm.reset();
         dialog.close();
