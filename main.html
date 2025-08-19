@@ -27,13 +27,15 @@
             <!-- <label for="year-input">Year of Publication</label> -->
             <input type="number" id="year-input" min="0" max="9999" placeholder="Year of publication" pattern="\d{4}" minlength="1" maxlength="4" inputmode="numeric">
 
-            <label for="read-status">Have you read it?</label>
-            <select name="status" id="status-input">
-                <option value="true">Yep</option>
-                <option value="false">Nope</option>
-            </select>            
+            <div>
+                <label for="read-status">Have you read it?</label>
+                <select name="status" id="status-input">
+                    <option value="true">Yep</option>
+                    <option value="false">Nope</option>
+                </select>            
+            </div>
 
-            <menu>
+            <menu class="button-container">
                 <button id="add-dialog" type="submit">ADD</button>
                 <button id="cancel-dialog" type="button">CANCEL</button>
             </menu>

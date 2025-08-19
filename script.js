@@ -168,9 +168,8 @@ function addBook() {
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 addBookToLibrary('DUNE', 'Frank Herbert', 1975, 658, true);
-addBookToLibrary('DUNE Messiah', 'Frank', 1980,336, true);
 addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
-
+addBookToLibrary('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false);
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 
