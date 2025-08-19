@@ -13,14 +13,6 @@ function addBookToLibrary(title, author, pages, status) {
     myLibrary.push(new Book(title, author, pages, status));
 }
 
-// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
-
-addBookToLibrary('DUNE', 'Frank Herbert', 658, true);
-addBookToLibrary('DUNE Messiah', 'Frank', 336, true);
-addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky', 671, true);
-
-// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
-
 /* 
 pseudocode
 iterate through array
@@ -31,10 +23,10 @@ const libraryDisplay = document.querySelector('#library-display');
 
 function createBookDisplay(book) {
     // Book display cover
-    const parentDiv = document.createElement('div');
-    parentDiv.setAttribute('class', 'book-display')
-    libraryDisplay.appendChild(parentDiv);
-    parentDiv.dataset.id = book.id
+    const card = document.createElement('div');
+    card.setAttribute('class', 'book-display')
+    card.dataset.id = book.id
+    libraryDisplay.appendChild(card);
 
     // Add book details
     const bookTitle = document.createElement('h1');
@@ -48,30 +40,14 @@ function createBookDisplay(book) {
     const bookPages = document.createElement('p');
     bookPages.setAttribute('class', 'pages');
     bookPages.textContent = book.pages;
-
-    parentDiv.appendChild(bookTitle);
-    parentDiv.appendChild(bookAutho);
-    parentDiv.appendChild(bookPages);
-
+    
     // remove button
     const removeBtn = document.createElement('button');
     removeBtn.setAttribute('class', 'remove-btn');
     removeBtn.textContent = 'remove';
-    parentDiv.appendChild(removeBtn);
+    
+    card.append(bookTitle, bookAutho, bookPages, removeBtn)
 
-    // remove book by id
-    removeBtn.addEventListener('click', () => {
-        const bookID = parentDiv.dataset.id;
-
-        // find matching book index
-        const bookIndex = myLibrary.findIndex(obj => obj.id === bookID)
-        if (bookIndex > -1) {
-            myLibrary.splice(bookIndex, 1);
-        }
-        // remove book display
-        parentDiv.remove();
-
-    })
 }
 
 function updateBookDisplay() {
@@ -80,6 +56,24 @@ function updateBookDisplay() {
     }
 }
 
+function removeBookFromLibrary(id) {
+    const bookIndex = myLibrary.findIndex(obj => obj.id === id)
+    if (bookIndex > -1) {
+        myLibrary.splice(bookIndex, 1);
+    }
+}
+
+libraryDisplay.addEventListener('click', (e) => {
+    const btn = e.target.closest('.remove-btn');
+    if (!btn) return;
+    
+    const card = btn.closest('.book-display');
+    const id = card.dataset.id;
+
+    removeBookFromLibrary(id);
+    card.remove();
+
+})
 
 /*
 pseudocode time!
@@ -102,7 +96,6 @@ function addBook() {
     // validate form on add button
     bookForm.addEventListener('submit', (e) => {
         e.preventDefault();
-
         if (!bookForm.checkValidity()) {
             bookForm.reportValidity();
             return;
@@ -133,6 +126,13 @@ function addBook() {
 }
 
 
+// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
+
+addBookToLibrary('DUNE', 'Frank Herbert', 658, true);
+addBookToLibrary('DUNE Messiah', 'Frank', 336, true);
+addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky', 671, true);
+
+// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 
 updateBookDisplay();
