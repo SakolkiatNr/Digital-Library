@@ -65,7 +65,7 @@ function createBookDisplay(book) {
 
         // find matching book index
         const bookIndex = myLibrary.findIndex(obj => obj.id === bookID)
-        if (index > -1) {
+        if (bookIndex > -1) {
             myLibrary.splice(bookIndex, 1);
         }
         // remove book display
