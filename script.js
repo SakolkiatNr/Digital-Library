@@ -1,16 +1,17 @@
 const myLibrary = [];
 
 // book prototype
-function Book(title = 'Untitled', author='Unknown', pages,status) {
+function Book(title = 'Untitled', author='Unknown', year='Unknown', pages,status) {
     this.title = title;
     this.author = author;
+    this.year = year
     this.pages = pages;
     this.id = crypto.randomUUID();
     this.status = status;
 }
 
-function addBookToLibrary(title, author, pages, status) {
-    myLibrary.push(new Book(title, author, pages, status));
+function addBookToLibrary(title, author, pages, status, year) {
+    myLibrary.push(new Book(title, author, pages, status, year));
 }
 
 /* 
@@ -37,6 +38,10 @@ function createBookDisplay(book) {
     bookAutho.setAttribute('class', 'author');
     bookAutho.textContent = book.author;
 
+    const bookYear = document.createElement('h3');
+    bookYear.className = 'yop';
+    bookYear.textContent = book.year;
+
     const bookPages = document.createElement('p');
     bookPages.setAttribute('class', 'pages');
     bookPages.textContent = book.pages;
@@ -45,8 +50,10 @@ function createBookDisplay(book) {
     const removeBtn = document.createElement('button');
     removeBtn.setAttribute('class', 'remove-btn');
     removeBtn.textContent = 'remove';
+
+    // reading status button
     
-    card.append(bookTitle, bookAutho, bookPages, removeBtn)
+    card.append(bookTitle, bookAutho, bookYear, bookPages, removeBtn)
 
 }
 
@@ -105,14 +112,13 @@ function addBook() {
         const bookTitleInput = document.querySelector('#title-input').value;
         const bookAuthoInput = document.querySelector('#author-input').value;
         const bookPagesInput = document.querySelector('#pages-input').value;
-
+        const bookYearInput = document.querySelector('#year-input').value;
         // add new book to library array
-        const newBook = new Book(bookTitleInput, bookAuthoInput, bookPagesInput, true);
+        const newBook = new Book(bookTitleInput, bookAuthoInput, bookYearInput,bookPagesInput, true);
         myLibrary.push(newBook);
 
         // add to display
         createBookDisplay(newBook);
-
         
         // reset form each time the button is being clicked
         bookForm.reset();
@@ -125,11 +131,10 @@ function addBook() {
     });
 }
 
-
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
-addBookToLibrary('DUNE', 'Frank Herbert', 658, true);
-addBookToLibrary('DUNE Messiah', 'Frank', 336, true);
+addBookToLibrary('DUNE', 'Frank Herbert', 1975, 658, true);
+addBookToLibrary('DUNE Messiah', 'Frank', 1980,336, true);
 addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky', 671, true);
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST

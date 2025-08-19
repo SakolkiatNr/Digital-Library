@@ -29,4 +29,10 @@ dialog #book-form {
     width: 150px;
     height: 200px;
     background-color: red;
+
+}
+
+#library-display {
+    display: flex;
+    flex-direction: row;
 }
