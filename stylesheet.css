@@ -53,6 +53,10 @@ dialog #book-form {
     flex-direction: column;
 }
 
+.title, .author, .yop, .pages {
+    margin: 3px;
+}
+
 .book-btn {
     font-weight: bold;
 
