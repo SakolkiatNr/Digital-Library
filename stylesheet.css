@@ -33,6 +33,23 @@ dialog #book-form {
     flex-direction: column;
 }
 
+
+.add-book-dialog {
+    padding: 24px 48px;
+    border: none;
+    border-radius: 12px;
+    margin: 24px;
+
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.add-book-dialog::backdrop {
+
+}
+
 .book-display {
     font-size: 12px;
     margin: 12px;
@@ -65,6 +82,12 @@ dialog #book-form {
     border: none;
     margin: 3px 0px;
 }
+
+.remove-btn:hover {
+    color: red;
+    background-color: black;
+}
+
 
 #library-display {
     display: flex;

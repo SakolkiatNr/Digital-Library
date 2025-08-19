@@ -11,21 +11,21 @@
     <h1 class="logo">Digital Library</h1>
 
     <button id="add-book" type="button">+ Add book</button>
-    
-    <dialog>
+   
+    <dialog class="add-book-dialog">
         <form  method="dialog" id="book-form">
-            <h1>Book Info</h1>
-            <label for="title-input">Book Title</label>
-            <input type="text" id="title-input" required>
+            <h1>Book details</h1>
+            <!-- <label for="title-input">Book Title</label> -->
+            <input type="text" id="title-input" placeholder="Title" required>
     
-            <label for="author-input">Author</label>
-            <input type="text" id="author-input" required>
+            <!-- <label for="author-input">Author</label> -->
+            <input type="text" id="author-input" placeholder="Author" required>
     
-            <label for="pages-input">Number of pages</label>
-            <input type="number" id="pages-input" required>
+            <!-- <label for="pages-input">Number of pages</label> -->
+            <input type="number" id="pages-input" placeholder="Pages" required>
 
-            <label for="year-input">Year of Publication</label>
-            <input type="number" id="year-input" min="0" max="9999" placeholder="YYYY" pattern="\d{4}" minlength="1" maxlength="4" inputmode="numeric">
+            <!-- <label for="year-input">Year of Publication</label> -->
+            <input type="number" id="year-input" min="0" max="9999" placeholder="Year of publication" pattern="\d{4}" minlength="1" maxlength="4" inputmode="numeric">
 
             <label for="read-status">Have you read it?</label>
             <select name="status" id="status-input">
