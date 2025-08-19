@@ -67,9 +67,18 @@ function updateBookDisplay() {
 }
 
 function removeBookFromLibrary(id) {
-    const bookIndex = myLibrary.findIndex(obj => obj.id === id)
+    const bookIndex = myLibrary.findIndex(obj => obj.id === id);
     if (bookIndex > -1) {
         myLibrary.splice(bookIndex, 1);
+    }
+}
+
+function toggleReadingStatus(id) {
+    const bookIndex = myLibrary.findIndex(obj => obj.id === id);
+    if (bookIndex > -1) {
+        myLibrary[bookIndex].status = !myLibrary[bookIndex].status;
+        console.log(myLibrary[bookIndex].status);
+        return myLibrary[bookIndex];
     }
 }
 
@@ -90,7 +99,7 @@ libraryDisplay.addEventListener('click', (e) => {
     else if (readStaBtn) {
         const card = readStaBtn.closest('.book-display');
         const id = card.dataset.id
-        console.log(`yo ${id}`);
+        toggleReadingStatus(id);
     }
 
 
