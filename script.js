@@ -23,16 +23,17 @@ class Book {
     }
 }
 
-
-
 class ScreenDisplay {
+
+    constructor(container) {
+        this.container = container;
+    }
     
-    static createBookCard(book) {
+    createBookCard(book) {
        // Book display cover
         const card = document.createElement('div');
         card.setAttribute('class', 'book-display')
         card.dataset.id = book.id
-        libraryDisplay.appendChild(card);
 
         // Add book details
         const bookTitle = document.createElement('h1');
@@ -68,16 +69,18 @@ class ScreenDisplay {
         card.append(cardDetails, cardEdit);
         cardDetails.append(bookTitle, bookAutho, bookYear, bookPages);
         cardEdit.append(bookStatus,removeBtn); 
+
+        this.container.appendChild(card);
     }
 
-    static updateBookDisplay(library) {
-        libraryDisplay.innerHTML = '';
+    updateBookDisplay(library) {
+        this.container.innerHTML = '';
         for (const book of library) {
             this.createBookCard(book);
         }
     }
 
-    static readingStatus(input) {
+    readingStatus(input) {
         if (input) return 'Read';
         else return 'Not read';
     }
@@ -85,22 +88,27 @@ class ScreenDisplay {
 
 class BookCardHandler {
 
-    static removeBookFromLibrary(id) {
-        const bookIndex = myLibrary.books.findIndex(obj => obj.id === id);
+    constructor(library, screen) {
+        this.library = library;
+        this.screen = screen;
+    }
+
+    removeBookFromLibrary(id) {
+        const bookIndex = this.library.books.findIndex(obj => obj.id === id);
         if (bookIndex > -1) {
-            myLibrary.books.splice(bookIndex, 1);
+            this.library.books.splice(bookIndex, 1);
         }
     }
 
-    static toggleReadingStatus(id) {
-        const bookIndex = myLibrary.books.findIndex(obj => obj.id === id);
+    toggleReadingStatus(id) {
+        const bookIndex = this.library.books.findIndex(obj => obj.id === id);
         if (bookIndex > -1) {
-            myLibrary.books[bookIndex].status = !myLibrary.books[bookIndex].status;
-            return myLibrary.books[bookIndex];
+            this.library.books[bookIndex].status = !this.library.books[bookIndex].status;
+            return this.library.books[bookIndex];
         } 
     }
 
-    static bookCardBtn(e) {
+    bookCardBtn(e) {
         const bookCard = e.target.closest('.book-display');
         if (!bookCard) return;
         const bookId = bookCard.dataset.id;
@@ -114,15 +122,20 @@ class BookCardHandler {
         else if (e.target.closest('.read-status-btn')) {
             const readStaBtn = e.target.closest('.read-status-btn');
             this.toggleReadingStatus(bookId);
-            const book = myLibrary.books.find(book => book.id === bookId);
-            readStaBtn.textContent = ScreenDisplay.readingStatus(book.status);
+            const book = this.library.books.find(book => book.id === bookId);
+            readStaBtn.textContent = this.screen.readingStatus(book.status);
         } 
     }
 }
 
 class BookFormHandler {
 
-    static addBook() {
+    constructor(library, screen) {
+        this.library = library;
+        this.screen = screen;
+    }
+
+    addBook() {
         const addBookBtn = document.querySelector('#add-book');
         const bookForm = document.querySelector('#book-form');
         const dialog = document.querySelector('dialog');
@@ -148,10 +161,10 @@ class BookFormHandler {
                 bookStatusInput
             );
 
-            myLibrary.books.push(newBook);
+            this.library.books.push(newBook);
 
             // add to display
-            ScreenDisplay.createBookCard(newBook);
+            this.screen.createBookCard(newBook);
             
             // reset form each time the button is being clicked
             bookForm.reset();
@@ -165,15 +178,16 @@ class BookFormHandler {
         
     }
 }
-const libraryDisplay = document.querySelector('#library-display');
-libraryDisplay.addEventListener('click', e => BookCardHandler.bookCardBtn(e));
-// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
+
+
 const myLibrary = new Library();
+const screen = new ScreenDisplay(document.querySelector('#library-display'));
+const bookCardHandler = new BookCardHandler(myLibrary, screen);
+screen.container.addEventListener('click', e => bookCardHandler.bookCardBtn(e));
 
 myLibrary.addBook(new Book('DUNE', 'Frank Herbert', 1975, 658, true));
 myLibrary.addBook(new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true));
 myLibrary.addBook(new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false));
-// TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
-
-ScreenDisplay.updateBookDisplay(myLibrary.books);
-BookFormHandler.addBook();
+screen.updateBookDisplay(myLibrary.books);
+const formHandler = new BookFormHandler(myLibrary, screen);
+formHandler.addBook();
