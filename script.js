@@ -1,5 +1,3 @@
-// const myLibrary = [];
-
 class Library {
     constructor() {
         this.books = [];
@@ -10,10 +8,12 @@ class Library {
     }
 }
 
-const myLibrary = new Library();
-
 class Book {
-    constructor (title='Untitled', author='Unknown', year='Unkown', pages='Unknown', status=false) {
+    constructor (title='Untitled', 
+                author='Unknown', 
+                year='Unknown', 
+                pages='Unknown', 
+                status=false) {
         this.title = title;
         this.author = author;
         this.year = year
@@ -25,8 +25,10 @@ class Book {
 
 const libraryDisplay = document.querySelector('#library-display');
 
-function createBookDisplay(book) {
-    // Book display cover
+class ScreenDisplay {
+    
+    static createBookCard(book) {
+       // Book display cover
     const card = document.createElement('div');
     card.setAttribute('class', 'book-display')
     card.dataset.id = book.id
@@ -65,27 +67,78 @@ function createBookDisplay(book) {
 
     card.append(cardDetails, cardEdit);
     cardDetails.append(bookTitle, bookAutho, bookYear, bookPages);
-    cardEdit.append(bookStatus,removeBtn);
-}
-
-function updateBookDisplay() {
-    for (const book of myLibrary.books) {
-        createBookDisplay(book);
+    cardEdit.append(bookStatus,removeBtn); 
     }
+
+    static updateBookDisplay(library) {
+        libraryDisplay.innerHTML = '';
+        for (const book of library) {
+            this.createBookCard(book);
+        }
+    }
+
 }
+// function createBookDisplay(book) {
+//     // Book display cover
+//     const card = document.createElement('div');
+//     card.setAttribute('class', 'book-display')
+//     card.dataset.id = book.id
+//     libraryDisplay.appendChild(card);
+
+//     // Add book details
+//     const bookTitle = document.createElement('h1');
+//     bookTitle.setAttribute('class', 'title');
+//     bookTitle.textContent = book.title;
+
+//     const bookAutho =  document.createElement('h2');
+//     bookAutho.setAttribute('class', 'author');
+//     bookAutho.textContent = book.author;
+
+//     const bookYear = document.createElement('h3');
+//     bookYear.setAttribute('class', 'yop');
+//     bookYear.textContent = book.year;
+
+//     const bookPages = document.createElement('p');
+//     bookPages.setAttribute('class', 'pages');
+//     bookPages.textContent = `${book.pages}` + ` pages`;
+
+//     const bookStatus = document.createElement('button');
+//     bookStatus.setAttribute('class', 'read-status-btn book-btn');
+//     bookStatus.textContent = readingStatus(book.status);
+    
+//     // remove button
+//     const removeBtn = document.createElement('button');
+//     removeBtn.setAttribute('class', 'remove-btn book-btn');
+//     removeBtn.textContent = 'Remove';
+
+//     // card details container
+//     const cardDetails = document.createElement('div');
+//     const cardEdit = document.createElement('div');
+//     cardEdit.setAttribute('class', 'book-edit');
+
+//     card.append(cardDetails, cardEdit);
+//     cardDetails.append(bookTitle, bookAutho, bookYear, bookPages);
+//     cardEdit.append(bookStatus,removeBtn);
+// }
+
+// function updateBookDisplay() {
+//     for (const book of myLibrary.books) {
+//         createBookDisplay(book);
+//     }
+// }
 
 function removeBookFromLibrary(id) {
-    const bookIndex = myLibrary.findIndex(obj => obj.id === id);
+    const bookIndex = myLibrary.books.findIndex(obj => obj.id === id);
     if (bookIndex > -1) {
-        myLibrary.splice(bookIndex, 1);
+        myLibrary.books.splice(bookIndex, 1);
     }
 }
 
 function toggleReadingStatus(id) {
-    const bookIndex = myLibrary.findIndex(obj => obj.id === id);
+    const bookIndex = myLibrary.books.findIndex(obj => obj.id === id);
     if (bookIndex > -1) {
-        myLibrary[bookIndex].status = !myLibrary[bookIndex].status;
-        return myLibrary[bookIndex];
+        myLibrary.books[bookIndex].status = !myLibrary.books[bookIndex].status;
+        return myLibrary.books[bookIndex];
     }
 }
 
@@ -110,7 +163,7 @@ libraryDisplay.addEventListener('click', (e) => {
         toggleReadingStatus(id);
         
         // find matching book id
-        const book = myLibrary.find(book => book.id === id);
+        const book = myLibrary.books.find(book => book.id === id);
         readStaBtn.textContent = readingStatus(book.status);
     }
 
@@ -158,10 +211,10 @@ function addBook() {
             bookStatusInput
         );
 
-        myLibrary.push(newBook);
+        myLibrary.books.push(newBook);
 
         // add to display
-        createBookDisplay(newBook);
+        ScreenDisplay.createBookCard(newBook);
         
         // reset form each time the button is being clicked
         bookForm.reset();
@@ -175,6 +228,7 @@ function addBook() {
 }
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
+const myLibrary = new Library();
 const book1 = new Book('DUNE', 'Frank Herbert', 1975, 658, true);
 const book2 = new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
 const book3 = new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false);
@@ -183,7 +237,6 @@ myLibrary.addBook(book1);
 myLibrary.addBook(book2);
 myLibrary.addBook(book3);
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
+ScreenDisplay.updateBookDisplay(myLibrary.books);
 
-
-updateBookDisplay();
 addBook();
