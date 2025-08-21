@@ -98,30 +98,25 @@ function toggleReadingStatus(id) {
     }
 }
 
-libraryDisplay.addEventListener('click', (e) => {
+libraryDisplay.addEventListener('click', e => bookCardBtn(e));
 
-    const btn = e.target.closest('.remove-btn');
-    const readStaBtn = e.target.closest('.read-status-btn');
-    
-    if (btn) {
-        const card = btn.closest('.book-display');
-        const id = card.dataset.id;
+function bookCardBtn(e) {
+    const bookCard = e.target.closest('.book-display');
+    if (!bookCard) return;
+    const bookId = bookCard.dataset.id;
 
-        removeBookFromLibrary(id);
-        card.remove();
+    if (e.target.closest('.remove-btn')) {
+        removeBookFromLibrary(bookId);
+        bookCard.remove();
+        return;
     }
  
-    else if (readStaBtn) {
-        const card = readStaBtn.closest('.book-display');
-        const id = card.dataset.id
-
-        toggleReadingStatus(id);
-        
-        // find matching book id
-        const book = myLibrary.books.find(book => book.id === id);
+    else if (e.target.closest('.read-status-btn')) {
+        toggleReadingStatus(bookId);
+        const book = myLibrary.books.find(book => book.id === bookId);
         readStaBtn.textContent = ScreenDisplay.readingStatus(book.status);
     }
-});
+}
 
 
 function addBook() {
