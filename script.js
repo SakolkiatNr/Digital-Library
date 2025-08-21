@@ -23,7 +23,7 @@ class Book {
     }
 }
 
-const libraryDisplay = document.querySelector('#library-display');
+
 
 class ScreenDisplay {
     
@@ -83,7 +83,7 @@ class ScreenDisplay {
     }
 }
 
-class BookCarCardHandler {
+class BookCardHandler {
 
     static removeBookFromLibrary(id) {
         const bookIndex = myLibrary.books.findIndex(obj => obj.id === id);
@@ -120,69 +120,60 @@ class BookCarCardHandler {
     }
 }
 
-function addBook() {
-    const addBookBtn = document.querySelector('#add-book');
+class BookFormHandler {
 
-    const bookForm = document.querySelector('#book-form');
-    const dialog = document.querySelector('dialog');
-    const cancelDialog = document.querySelector('#cancel-dialog');
+    static addBook() {
+        const addBookBtn = document.querySelector('#add-book');
+        const bookForm = document.querySelector('#book-form');
+        const dialog = document.querySelector('dialog');
+        const cancelDialog = document.querySelector('#cancel-dialog');
 
-    addBookBtn.addEventListener('click', () => {
-        dialog.showModal();
-    });
+        addBookBtn.addEventListener('click', () => dialog.showModal());
+        bookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
 
-    // validate form on add button
-    bookForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!bookForm.checkValidity()) {
-            bookForm.reportValidity();
-            return;
-        }
+            // receive input data
+            const bookTitleInput = document.querySelector('#title-input').value;
+            const bookAuthoInput = document.querySelector('#author-input').value;
+            const bookPagesInput = document.querySelector('#pages-input').value;
+            const bookYearInput = document.querySelector('#year-input').value;
+            const bookStatusInput = document.querySelector('#status-input').value === 'true';
+            
+            // add new book to library array
+            const newBook = new Book(
+                bookTitleInput, 
+                bookAuthoInput, 
+                bookYearInput,
+                bookPagesInput,
+                bookStatusInput
+            );
+
+            myLibrary.books.push(newBook);
+
+            // add to display
+            ScreenDisplay.createBookCard(newBook);
+            
+            // reset form each time the button is being clicked
+            bookForm.reset();
+            dialog.close();
+        });
+
+        cancelDialog.addEventListener('click', () => {
+            bookForm.reset();
+            dialog.close();
+        });
         
-        // receive input data
-        const bookTitleInput = document.querySelector('#title-input').value;
-        const bookAuthoInput = document.querySelector('#author-input').value;
-        const bookPagesInput = document.querySelector('#pages-input').value;
-        const bookYearInput = document.querySelector('#year-input').value;
-        const bookStatusInput = document.querySelector('#status-input').value === 'true';
-        
-        console.log(bookStatusInput);
-
-        // add new book to library array
-        const newBook = new Book(
-            bookTitleInput, 
-            bookAuthoInput, 
-            bookYearInput,
-            bookPagesInput,
-            bookStatusInput
-        );
-
-        myLibrary.books.push(newBook);
-
-        // add to display
-        ScreenDisplay.createBookCard(newBook);
-        
-        // reset form each time the button is being clicked
-        bookForm.reset();
-        dialog.close();
-    });
-
-    cancelDialog.addEventListener('click', () => {
-        bookForm.reset();
-        dialog.close();
-    });
+    }
 }
-libraryDisplay.addEventListener('click', e => BookCarCardHandler.bookCardBtn(e));
+const libraryDisplay = document.querySelector('#library-display');
+libraryDisplay.addEventListener('click', e => BookCardHandler.bookCardBtn(e));
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 const myLibrary = new Library();
-const book1 = new Book('DUNE', 'Frank Herbert', 1975, 658, true);
-const book2 = new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
-const book3 = new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false);
 
-myLibrary.addBook(book1);
-myLibrary.addBook(book2);
-myLibrary.addBook(book3);
+myLibrary.addBook(new Book('DUNE', 'Frank Herbert', 1975, 658, true));
+myLibrary.addBook(new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true));
+myLibrary.addBook(new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false));
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 ScreenDisplay.updateBookDisplay(myLibrary.books);
-addBook();
+BookFormHandler.addBook();
