@@ -1,14 +1,16 @@
-const myLibrary = [];
+// const myLibrary = [];
 
-// book prototype
-// function Book(title = 'Untitled', author='Unknown', year='Unknown', pages='Unknown',status=false) {
-//     this.title = title;
-//     this.author = author;
-//     this.year = year
-//     this.pages = pages;
-//     this.id = crypto.randomUUID();
-//     this.status = Boolean(status);
-// }
+class Library {
+    constructor() {
+        this.books = [];
+    }
+
+    addBook(book) {
+        this.books.push(book);
+    }
+}
+
+const myLibrary = new Library();
 
 class Book {
     constructor (title='Untitled', author='Unknown', year='Unkown', pages='Unknown', status=false) {
@@ -19,10 +21,6 @@ class Book {
         this.id = crypto.randomUUID();
         this.status = Boolean(status);
     }
-}
-
-function addBookToLibrary(title, author, pages, status, year) {
-    myLibrary.push(new Book(title, author, pages, status, year));
 }
 
 const libraryDisplay = document.querySelector('#library-display');
@@ -71,7 +69,7 @@ function createBookDisplay(book) {
 }
 
 function updateBookDisplay() {
-    for (const book of myLibrary) {
+    for (const book of myLibrary.books) {
         createBookDisplay(book);
     }
 }
@@ -177,10 +175,13 @@ function addBook() {
 }
 
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
+const book1 = new Book('DUNE', 'Frank Herbert', 1975, 658, true);
+const book2 = new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
+const book3 = new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false);
 
-addBookToLibrary('DUNE', 'Frank Herbert', 1975, 658, true);
-addBookToLibrary('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true);
-addBookToLibrary('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false);
+myLibrary.addBook(book1);
+myLibrary.addBook(book2);
+myLibrary.addBook(book3);
 // TEST TEST TEST TEST TEST TEST TEST TEST TEST TEST
 
 
