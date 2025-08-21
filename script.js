@@ -1,13 +1,24 @@
 const myLibrary = [];
 
 // book prototype
-function Book(title = 'Untitled', author='Unknown', year='Unknown', pages='Unknown',status=false) {
-    this.title = title;
-    this.author = author;
-    this.year = year
-    this.pages = pages;
-    this.id = crypto.randomUUID();
-    this.status = Boolean(status);
+// function Book(title = 'Untitled', author='Unknown', year='Unknown', pages='Unknown',status=false) {
+//     this.title = title;
+//     this.author = author;
+//     this.year = year
+//     this.pages = pages;
+//     this.id = crypto.randomUUID();
+//     this.status = Boolean(status);
+// }
+
+class Book {
+    constructor (title='Untitled', author='Unknown', year='Unkown', pages='Unknown', status=false) {
+        this.title = title;
+        this.author = author;
+        this.year = year
+        this.pages = pages;
+        this.id = crypto.randomUUID();
+        this.status = Boolean(status);
+    }
 }
 
 function addBookToLibrary(title, author, pages, status, year) {
