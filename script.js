@@ -161,7 +161,7 @@ class BookFormHandler {
                 bookStatusInput
             );
 
-            this.library.books.push(newBook);
+            this.library.addBook(newBook);
 
             // add to display
             this.screen.createBookCard(newBook);
@@ -179,7 +179,6 @@ class BookFormHandler {
     }
 }
 
-
 const myLibrary = new Library();
 const screen = new ScreenDisplay(document.querySelector('#library-display'));
 const bookCardHandler = new BookCardHandler(myLibrary, screen);
@@ -189,5 +188,6 @@ myLibrary.addBook(new Book('DUNE', 'Frank Herbert', 1975, 658, true));
 myLibrary.addBook(new Book('Crime and Punishment', 'Fyodor Dostoevsky',1900, 300, true));
 myLibrary.addBook(new Book('The Lord of the Rings', 'J.R.R. Tolkien', 1954, 1216, false));
 screen.updateBookDisplay(myLibrary.books);
+
 const formHandler = new BookFormHandler(myLibrary, screen);
 formHandler.addBook();
